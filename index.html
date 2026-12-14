@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Taher Moustafa’s mechanical engineering portfolio. View selected research, design, and hardware projects.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Engineering Portfolio | Taher Moustafa</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #211c29;
+  --muted: #615a69;
+  --purple: #64438c;
+  --line: #e8e1ee;
+  --lavender: #f2ebfb;
+  --wash: #faf8fc;
+  --max: 1120px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-size: 16px; line-height: 1.65; }
+main { flex: 1; }
+p, h1, h2, h3, dl, figure { margin: 0; }
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
+img, video { display: block; width: 100%; }
+h1, h2, h3 { font-weight: 630; letter-spacing: -.05em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 6.8vw, 5.7rem); }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.65rem); }
+h3 { font-size: 1.29rem; }
+::selection { background: var(--lavender); color: var(--ink); }
+.shell { width: min(calc(100% - 96px), var(--max)); margin-inline: auto; }
+.kicker { color: var(--purple); font-size: .72rem; font-weight: 640; letter-spacing: .11em; line-height: 1.5; text-transform: uppercase; }
+.skip { position: fixed; z-index: 10; left: 1rem; top: 1rem; transform: translateY(-190%); padding: .6rem 1rem; background: var(--lavender); }
+.skip:focus { transform: translateY(0); }
+.masthead { min-height: 77px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+.brand { color: var(--ink); font-size: .99rem; font-weight: 680; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+.site-header nav { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(12px, 3vw, 31px); }
+.site-header nav a { padding: 6px 0; color: var(--muted); border-bottom: 1px solid transparent; font-size: .83rem; text-decoration: none; }
+.site-header nav a:hover, .site-header nav a[aria-current] { color: var(--purple); border-color: var(--purple); }
+.hero { padding-block: clamp(60px, 9vw, 118px) clamp(55px, 8vw, 89px); }
+.hero h1 { margin: 10px 0 13px; }
+.lede { max-width: 60ch; color: var(--muted); font-size: clamp(1.02rem, 1.8vw, 1.2rem); line-height: 1.57; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 24px; }
+.button { display: inline-flex; gap: .65rem; align-items: center; background: var(--lavender); color: var(--purple); border-radius: 5px; padding: 9px 14px; font-size: .9rem; font-weight: 650; text-decoration: none; }
+.button:hover { background: #e7dbf6; }
+.text-link { color: var(--purple); font-size: .92rem; font-weight: 620; text-decoration-thickness: 1px; text-decoration-color: #b7a3d0; }
+.text-link:hover { text-decoration-color: currentColor; }
+.text-link span { margin-left: .28em; }
+.featured, .archive { margin-bottom: clamp(48px, 8vw, 96px); }
+.section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; border-top: 1px solid var(--line); padding-top: 21px; margin-bottom: 19px; }
+.section-title h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); }
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 19px; }
+.project-card { min-width: 0; }
+.project-card a { display: flex; height: 100%; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; transition: border-color .15s, background-color .15s; }
+.project-card a:hover { background: var(--wash); border-color: #bba5d6; }
+.card-media { aspect-ratio: 1.85; display: grid; place-items: center; background: var(--wash); border-bottom: 1px solid var(--line); overflow: hidden; }
+.card-media img { height: 100%; min-height: 0; padding: 13px; object-fit: contain; }
+.card-gym-and-i img, .card-agricultural-drones img, .card-tufts-dental-device img { padding: 0; object-fit: cover; }
+.card-tufts-dental-device img { object-position: 50% 57%; }
+.card-copy { position: relative; padding: 19px 32px 22px 17px; }
+.card-copy h3 { margin-block: 7px; }
+.card-copy > p:last-of-type { color: var(--muted); font-size: .91rem; line-height: 1.55; }
+.card-arrow { position: absolute; top: 15px; right: 15px; color: var(--purple); }
+.utility-head { padding-block: clamp(52px, 8vw, 99px) 30px; }
+.utility-head h1 { margin: 7px 0 13px; }
+.case-head { padding-top: 29px; max-width: 1030px; }
+.back { display: inline-block; margin-bottom: 32px; color: var(--purple); font-size: .89rem; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+.case-head h1 { max-width: 17ch; margin: 8px 0 14px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-block: 26px 29px; }
+.facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 5px; padding: 12px 2px 2px; border-top: 2px solid #d9c9ed; }
+.facts dt { color: var(--muted); font-size: .82rem; }
+.facts dd { margin: 0; font-size: clamp(1rem, 2.6vw, 1.39rem); line-height: 1.25; font-weight: 650; overflow-wrap: anywhere; }
+figure { overflow: hidden; border: 1px solid var(--line); border-radius: 7px; }
+figure img { max-height: 540px; object-fit: contain; padding: clamp(10px, 2vw, 22px); background: var(--wash); }
+figcaption { padding: 10px 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+.case-layout { display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: clamp(23px, 5vw, 63px); max-width: 1030px; margin-top: 40px; }
+.case-nav { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; gap: 8px; }
+.case-nav a { color: var(--muted); font-size: .86rem; text-decoration: none; }
+.case-nav a:hover { color: var(--purple); text-decoration: underline; }
+.case-section { padding-bottom: 31px; margin-bottom: 31px; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
+.case-section h2 { margin-bottom: 14px; }
+.section-body { display: grid; gap: 16px; }
+.section-body > p { max-width: 75ch; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.gallery figure { display: flex; flex-direction: column; }
+.gallery img { aspect-ratio: 1.56; }
+.gallery figcaption { flex: 1; }
+.video video { background: #16131a; max-height: 570px; }
+.resources { display: grid; gap: 5px; list-style: none; margin: 0; padding: 0; }
+.resources li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.case-next { max-width: 1030px; display: flex; justify-content: space-between; gap: 17px; padding-bottom: 55px; }
+.case-next a { text-decoration: none; font-size: .93rem; font-weight: 640; }
+.case-next a:hover { color: var(--purple); }
+.case-next a:last-child { text-align: right; }
+.case-next small { display: block; color: var(--muted); font-weight: 500; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 7px; }
+table { border-collapse: collapse; width: 100%; min-width: 445px; }
+th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+thead { background: var(--wash); }
+tbody th { font-weight: 540; }
+tr:last-child :is(th, td) { border-bottom: 0; }
+.info-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 25px; margin-bottom: 63px; }
+.panel { padding: clamp(17px, 3vw, 28px); border: 1px solid var(--line); border-radius: 7px; }
+.panel h2 { font-size: clamp(1.5rem, 2.7vw, 2rem); margin-bottom: 13px; }
+.panel p:not(.kicker) { margin-bottom: 13px; }
+.tinted { background: var(--wash); }
+.plain-facts dt { font-weight: 640; }
+.plain-facts dd { margin: 0 0 10px; color: var(--muted); }
+.resume-body { margin-bottom: 64px; }
+.resume-links { margin-bottom: 13px; }
+.resume-page { max-width: 850px; height: auto; border: 1px solid var(--line); }
+.contact-grid { margin-bottom: 64px; }
+.contact-list { max-width: 700px; }
+.contact-list > div { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(0, 2fr); gap: 12px; padding: 15px 0; border-top: 1px solid var(--line); }
+.contact-list > div:last-child { border-bottom: 1px solid var(--line); }
+.contact-list dt { color: var(--muted); font-size: .9rem; }
+.contact-list dd { margin: 0; overflow-wrap: anywhere; }
+.contact-list .text-link { font-size: 1rem; }
+.site-footer { margin-top: auto; background: var(--wash); border-top: 1px solid var(--line); }
+.footer-inner { display: flex; align-items: end; justify-content: space-between; gap: 17px; padding-block: 25px; }
+.footer-brand { text-decoration: none; font-weight: 660; }
+.footer-inner p { color: var(--muted); font-size: .85rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 15px; color: var(--muted); font-size: .85rem; }
+.footer-links a { text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+.linkedin-id { color: var(--purple); }
+@media (max-width: 810px) {
+  .shell { width: calc(100% - 48px); }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+  .case-layout { display: block; margin-top: 28px; }
+  .case-nav { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px 13px; margin-bottom: 25px; }
+  .case-nav .kicker { width: 100%; }
+  .case-nav a { text-decoration: underline; }
+}
+@media (max-width: 550px) {
+  .shell { width: calc(100% - 34px); }
+  .masthead { min-height: 0; align-items: flex-start; flex-direction: column; gap: 3px; padding-block: 12px 8px; }
+  .site-header nav { column-gap: min(5vw, 21px); row-gap: 0; }
+  .project-grid, .info-grid, .gallery { grid-template-columns: 1fr; }
+  .facts { gap: 7px; }
+  .facts dd { font-size: .88rem; }
+  .facts dt { font-size: .73rem; }
+  .contact-list > div { grid-template-columns: 1fr; gap: 2px; }
+  .footer-inner { display: grid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+@media print {
+  .site-header, .site-footer, .skip, .case-nav, .case-next, #resume .utility-head, .resume-links { display: none; }
+  .shell { width: 100%; }
+  .resume-body { margin: 0; }
+  .resume-page { max-width: 100%; border: 0; }
+}
+
+.about-head { display: grid; grid-template-columns: minmax(0, 1fr) clamp(140px, 20vw, 210px); align-items: center; gap: clamp(17px, 6vw, 74px); }
+.about-portrait { padding: 7px; border: 1px solid var(--line); border-radius: 10px; background: var(--wash); }
+.about-portrait img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 5px; }
+#gym-and-i--trailer .video, #trailer .video { max-width: 600px; }
+@media (max-width: 550px) {
+  .about-head { grid-template-columns: 1fr; }
+  .about-portrait { width: min(46vw, 165px); }
+}
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header"><div class="shell masthead">
+    <a class="brand" href="#home">Taher Moustafa</a>
+    <nav aria-label="Primary"><a href="#home" aria-current="page">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#resume">Résumé</a><a href="#contact">Contact</a></nav>
+  </div></header>
+  <main id="content" tabindex="-1">
+<div id="home" data-page><section class="hero shell">
+      <p class="kicker">Mechanical engineering · University of Houston</p>
+      <h1>Taher Moustafa</h1>
+      <p class="lede">I design, model, and test mechanical systems.</p>
+      <div class="actions"><a class="button" href="#projects">Explore projects <span aria-hidden="true">↗</span></a><a class="text-link" href="#resume">View résumé <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="shell featured"><div class="section-title"><h2>Selected work</h2><a class="text-link" href="#projects">All projects <span aria-hidden="true">↗</span></a></div>
+    <div class="project-grid"><article class="project-card"><a href="#photolithography">
+      <div class="card-media card-photolithography"><img src="assets/litho-wafer.webp" alt="Four Silvaco Victory Process views of a cross-shaped pattern transferring into a silicon wafer stack" loading="lazy" decoding="async"></div>
+      <div class="card-copy"><p class="kicker">Semiconductor research</p>
+      <h3>AI-Assisted Photolithography</h3><p>A physics-informed workflow for generating photomasks and simulating the patterns they print.</p>
+      <span class="card-arrow" aria-hidden="true">↗</span></div>
+    </a></article><article class="project-card"><a href="#tufts-dental-device">
+      <div class="card-media card-tufts-dental-device"><img src="assets/dental-teeth.webp" alt="Rendering of the orthodontic appliance mounted on an upper dental model" loading="lazy" decoding="async"></div>
+      <div class="card-copy"><p class="kicker">Orthodontic CAD concept</p>
+      <h3>Tufts Dental Device</h3><p>A bilateral orthodontic appliance concept documented in a STEP assembly and an in-mouth rendering.</p>
+      <span class="card-arrow" aria-hidden="true">↗</span></div>
+    </a></article><article class="project-card"><a href="#gym-and-i">
+      <div class="card-media card-gym-and-i"><img src="assets/gym-demo.webp" alt="Gym&amp;I interface with body landmarks, curl rep count, and form feedback" loading="lazy" decoding="async"></div>
+      <div class="card-copy"><p class="kicker">Hackathon prototype</p>
+      <h3>Gym&amp;I</h3><p>A webcam-based exercise assistant with live pose tracking, rep counts, and form cues.</p>
+      <span class="card-arrow" aria-hidden="true">↗</span></div>
+    </a></article></div></section></div>
+<div id="about" data-page><header class="utility-head shell about-head">
+      <div><p class="kicker">About</p><h1>Taher Moustafa</h1>
+      <p class="lede">Mechanical engineering student at the University of Houston, graduating in May 2028.</p></div>
+      <div class="about-portrait"><img src="assets/taher-portrait.webp" alt="Portrait of Taher Moustafa" loading="lazy" decoding="async"></div>
+    </header>
+    <div class="shell info-grid"><article class="panel"><h2>Engineering experience</h2>
+    <p>At the University of Houston’s Spark-Up program, I worked on AI-assisted photolithography with The Conductors. I helped prepare data, train and evaluate models, and simulate pattern transfer in Silvaco TCAD.</p>
+    <p>As a Quality Engineering Intern at Schneider Electric in Foxboro, Massachusetts, I modified components under supervision, supported CAD tasks, and reviewed engineering data with the manufacturing team.</p>
+    <p>At the CodeRED Orion hackathon, I led hardware development and systems integration for Gym&I, a four-person exercise-coaching prototype.</p>
+    <a class="text-link" href="#projects">View the project archive <span aria-hidden="true">↗</span></a></article>
+    <aside class="panel tinted"><h2>Education &amp; tools</h2><dl class="plain-facts">
+    <dt>Education</dt><dd>B.S. in Mechanical Engineering<br>University of Houston · Expected May 2028</dd>
+    <dt>Design and fabrication</dt><dd>SolidWorks, Fusion, RDWorks, Cura</dd>
+    <dt>Modeling and prototyping</dt><dd>Silvaco TCAD, MATLAB, Python, OpenCV, MediaPipe</dd>
+    <dt>Activities</dt><dd>ASME and SASE</dd><dt>Languages</dt><dd>English and Arabic</dd></dl></aside></div></div>
+<div id="projects" data-page><header class="utility-head shell"><p class="kicker">Portfolio</p><h1>Engineering projects</h1><p class="lede">Research, prototypes, and design studies from the University of Houston and independent work.</p></header><section class="shell archive" aria-label="All projects"><div class="project-grid"><article class="project-card"><a href="#photolithography">
+      <div class="card-media card-photolithography"><img src="assets/litho-wafer.webp" alt="Four Silvaco Victory Process views of a cross-shaped pattern transferring into a silicon wafer stack" loading="lazy" decoding="async"></div>
+      <div class="card-copy"><p class="kicker">Semiconductor research</p>
+      <h3>AI-Assisted Photolithography</h3><p>A physics-informed workflow for generating photomasks and simulating the patterns they print.</p>
+      <span class="card-arrow" aria-hidden="true">↗</span></div>
+    </a></article><article class="project-card"><a href="#tufts-dental-device">
+      <div class="card-media card-tufts-dental-device"><img src="assets/dental-teeth.webp" alt="Rendering of the orthodontic appliance mounted on an upper dental model" loading="lazy" decoding="async"></div>
+      <div class="card-copy"><p class="kicker">Orthodontic CAD concept</p>
+      <h3>Tufts Dental Device</h3><p>A bilateral orthodontic appliance concept documented in a STEP assembly and an in-mouth rendering.</p>
+      <span class="card-arrow" aria-hidden="true">↗</span></div>
+    </a></article><article class="project-card"><a href="#gym-and-i">
+      <div class="card-media card-gym-and-i"><img src="assets/gym-demo.webp" alt="Gym&amp;I interface with body landmarks, curl rep count, and form feedback" loading="lazy" decoding="async"></div>
+      <div class="card-copy"><p class="kicker">Hackathon prototype</p>
+      <h3>Gym&amp;I</h3><p>A webcam-based exercise assistant with live pose tracking, rep counts, and form cues.</p>
+      <span class="card-arrow" aria-hidden="true">↗</span></div>
+    </a></article><article class="project-card"><a href="#sorting-machine">
+      <div class="card-media card-sorting-machine"><img src="assets/sorter-isometric-detail.webp" alt="Labeled isometric drawing of the sorter, elevator, delivery ramps and provided test ramp" loading="lazy" decoding="async"></div>
+      <div class="card-copy"><p class="kicker">Mechanical design</p>
+      <h3>Ping-Pong &amp; Dowel Sorter</h3><p>A tested 31 oz machine that separates mixed objects and delivers them at two heights.</p>
+      <span class="card-arrow" aria-hidden="true">↗</span></div>
+    </a></article><article class="project-card"><a href="#agricultural-drones">
+      <div class="card-media card-agricultural-drones"><img src="assets/drone-field.webp" alt="Illustration of a scout walking rows in a large crop field" loading="lazy" decoding="async"></div>
+      <div class="card-copy"><p class="kicker">Engineering analysis</p>
+      <h3>Drones for Crop Monitoring</h3><p>A model-based comparison of fixed-wing and multirotor aircraft for weekly monitoring of a Texas field.</p>
+      <span class="card-arrow" aria-hidden="true">↗</span></div>
+    </a></article><article class="project-card"><a href="#sydney-bridge">
+      <div class="card-media card-sydney-bridge"><img src="assets/bridge-manufacturing.webp" alt="Annotated SolidWorks bridge model showing the CNC-milled car, printed hook and laser-cut structure" loading="lazy" decoding="async"></div>
+      <div class="card-copy"><p class="kicker">CAD & fabrication</p>
+      <h3>Sydney Harbour Bridge Model</h3><p>A model combining laser-cut structure, a CNC-milled car, and a 3D-printed load hook.</p>
+      <span class="card-arrow" aria-hidden="true">↗</span></div>
+    </a></article></div></section></div>
+<div id="resume" data-page><header class="utility-head shell"><h1>Résumé</h1></header>
+    <div class="shell resume-body">
+      <p class="resume-links"><a class="text-link" href="assets/taher-moustafa-resume.pdf">Open original PDF <span aria-hidden="true">↗</span></a></p>
+      <img class="resume-page" src="assets/resume-page-1.webp"
+           alt="Taher Moustafa’s original October résumé, page 1. Open the PDF above for selectable text."
+           width="1530" height="1980" loading="lazy" decoding="async">
+    </div></div>
+<div id="contact" data-page><header class="utility-head shell"><p class="kicker">Contact</p><h1>Get in touch</h1><p class="lede">For questions about my projects or engineering opportunities, email me or connect on LinkedIn.</p></header>
+    <section class="shell contact-grid" aria-label="Contact options">
+      <dl class="contact-list">
+        <div><dt>University email</dt><dd><a class="text-link" href="mailto:tamousta@cougarnet.uh.edu">tamousta@cougarnet.uh.edu <span aria-hidden="true">↗</span></a></dd></div>
+        <div><dt>Personal email</dt><dd><a class="text-link" href="mailto:taher2college@gmail.com">taher2college@gmail.com <span aria-hidden="true">↗</span></a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a class="text-link" href="https://www.linkedin.com/in/tahermousta/">linkedin.com/in/tahermousta <span aria-hidden="true">↗</span></a></dd></div>
+      </dl>
+    </section></div>
+<div id="photolithography" data-page><header class="shell case-head"><a class="back" href="#projects">← Projects</a>
+      <p class="kicker">University of Houston Spark-Up · Summer 2026</p><h1>AI-Assisted Photolithography</h1>
+      <p class="lede">A physics-informed workflow for generating photomasks and simulating the patterns they print.</p><dl class="facts"><div><dt>Simulated L2 loss, one test case</dt><dd>0.938843 → 0.023438</dd></div><div><dt>Modeled proximity gap</dt><dd>3 µm</dd></div><div><dt>Mask export format</dt><dd>GDSII</dd></div></dl>
+      <figure><img src="assets/litho-wafer.webp" alt="Four Silvaco Victory Process views of a cross-shaped pattern transferring into a silicon wafer stack" loading="eager" decoding="async"><figcaption>Silvaco Victory Process output across four stages of pattern transfer.</figcaption></figure></header>
+      <div class="shell case-layout"><nav class="case-nav" aria-label="On this page"><p class="kicker">On this page</p><a href="#photolithography--research-question">Research question</a><a href="#photolithography--approach">Optical modeling</a><a href="#photolithography--results">Simulation results</a><a href="#photolithography--presentation">Presentation and files</a></nav>
+      <article><section class="case-section" id="photolithography--research-question"><h2>The research question</h2><div class="section-body"><p>As light diffracts through a mask, small features can round off or merge. The Conductors, a University of Houston Spark-Up team, studied whether a model could generate a mask that compensated for this distortion. The team pivoted from 3D-stacked chiplets to inverse lithography so it could test a specific manufacturing step.</p><p>I worked on preprocessing, training, and evaluating models with Python, PyTorch, and Google Colab. I also worked on semiconductor process modeling in Silvaco TCAD. The team included Jeremy Le and Ti’Ayer Miller.</p></div></section><section class="case-section" id="photolithography--approach"><h2>Designing for diffraction</h2><div class="section-body"><p>The team used LithoBench data and a Hopkins optical model to evaluate projection lithography. After a cloud session interrupted training, we added checkpoint saves so work could resume from a known state. The project explored both SwinILT and U-Net-based workflows across its iterations.</p><figure><img src="assets/litho-projection.webp" alt="Cross-shaped target, generated mask, simulated print and process-window overlay" loading="lazy" decoding="async"><figcaption>Projection test case showing the target, generated mask, simulated print, and process window.</figcaption></figure></div></section><section class="case-section" id="photolithography--results"><h2>Simulation results</h2><div class="section-body"><p>The July 31 report recorded a drop in simulated L2 fidelity loss from 0.938843 to 0.023438 between the early and trained checkpoints for the illustrated cross pattern. We exported the generated mask as GDSII and used it in Victory Process to simulate resist opening and oxide pattern transfer.</p><figure><img src="assets/litho-proximity.webp" alt="Standard and gap-aware masks compared against a common target at a 3 micrometer gap" loading="lazy" decoding="async"><figcaption>A 365 nm Fresnel model compares the standard and gap-aware masks at a 3 µm mask-to-wafer gap.</figcaption></figure><div class="gallery"><figure><img src="assets/litho-grid.webp" alt="Second grid comparison after gap-aware correction" loading="lazy" decoding="async"><figcaption>Grid-pattern iteration.</figcaption></figure><figure><img src="assets/litho-elbow.webp" alt="L-shaped and square features in a proximity simulation" loading="lazy" decoding="async"><figcaption>L-shaped test pattern.</figcaption></figure></div><p>The reported loss is specific to one simulated test case. The edge-placement histogram in the report is illustrative. Physical fabrication and wafer metrology remained future work.</p></div></section><section class="case-section" id="photolithography--presentation"><h2>Presentation and supporting files</h2><div class="section-body"><figure class="video"><video controls playsinline preload="metadata" aria-label="The Conductors’ presentation covers the pivot, compute setbacks, optical models, and the proximity study."><source src="assets/photolithography-talk.mp4" type="video/mp4"><a href="assets/photolithography-talk.mp4">Download the video</a></video><figcaption>The Conductors’ presentation covers the pivot, compute setbacks, optical models, and the proximity study.</figcaption></figure><ul class="resources"><li><a class="text-link" href="https://drive.google.com/file/d/1L0Sfv3ue0Yci64WIDFVSgvtPY8cTQUUT/view">Final team presentation on Google Drive <span aria-hidden="true">↗</span></a></li><li><a class="text-link" href="assets/photolithography-report.pdf" download>July 31 research report (PDF) <span aria-hidden="true">↗</span></a></li><li><a class="text-link" href="assets/photolithography-progress.pdf" download>Mid-July progress report (PDF) <span aria-hidden="true">↗</span></a></li><li><a class="text-link" href="assets/projection-mask.gds" download>Projection mask (GDSII) <span aria-hidden="true">↗</span></a></li><li><a class="text-link" href="assets/simulated-wafer.str" download>Simulated wafer structure (STR) <span aria-hidden="true">↗</span></a></li><li><a class="text-link" href="assets/victory-process.in" download>Victory Process deck <span aria-hidden="true">↗</span></a></li></ul><figure><img src="assets/litho-deck.webp" alt="Screenshot of the Victory Process script for wafer pattern transfer" loading="lazy" decoding="async"><figcaption>Original Victory Process input from the team files.</figcaption></figure></div></section></article></div>
+      <div class="shell case-next"><a href="#projects">← All projects</a>
+    <a href="#tufts-dental-device"><small>Next project</small>Tufts Dental Device <span aria-hidden="true">↗</span></a></div></div>
+<div id="tufts-dental-device" data-page><header class="shell case-head"><a class="back" href="#projects">← Projects</a>
+      <p class="kicker">Mechanical concept · Static CAD proposal</p><h1>Tufts Dental Device</h1>
+      <p class="lede">A bilateral orthodontic appliance concept documented in a STEP assembly and an in-mouth rendering.</p><dl class="facts"><div><dt>Maximum design travel target</dt><dd>5 mm</dd></div><div><dt>Assembly format</dt><dd>STEP</dd></div><div><dt>Validation stage</dt><dd>Concept</dd></div></dl>
+      <figure><img src="assets/dental-teeth.webp" alt="Rendering of the orthodontic appliance mounted on an upper dental model" loading="eager" decoding="async"><figcaption>Concept rendering of the appliance on a dental model.</figcaption></figure></header>
+      <div class="shell case-layout"><nav class="case-nav" aria-label="On this page"><p class="kicker">On this page</p><a href="#tufts-dental-device--assembly">Concept and assembly</a><a href="#tufts-dental-device--design-status">Design status</a></nav>
+      <article><section class="case-section" id="tufts-dental-device--assembly"><h2>Concept and assembly</h2><div class="section-body"><p>The proposal shows a bilateral orthodontic appliance with first- and second-molar bands, buccal bars, lead-screw mechanisms, and a central optional transverse assembly. The CAD package includes a static STEP assembly and multiple views of the same design.</p><div class="gallery"><figure><img src="assets/dental-top.webp" alt="Plan view of both molar-band assemblies and the connecting mechanism" loading="lazy" decoding="async"><figcaption>Plan view of the concept.</figcaption></figure><figure><img src="assets/dental-front.webp" alt="Three-quarter CAD view with the bilateral anchor screws visible" loading="lazy" decoding="async"><figcaption>Three-quarter CAD view.</figcaption></figure><figure><img src="assets/dental-back.webp" alt="Opposite three-quarter CAD view of the bands and central assembly" loading="lazy" decoding="async"><figcaption>Reverse CAD view.</figcaption></figure><figure><img src="assets/dental-angle.webp" alt="Close CAD view of the dental device at an angle" loading="lazy" decoding="async"><figcaption>Alternate CAD view.</figcaption></figure></div></div></section><section class="case-section" id="tufts-dental-device--design-status"><h2>Design status</h2><div class="section-body"><p>The STEP file lists up to 5 mm of planned distal travel as a design target. The project files document a proposal and static geometry. Functional testing and clinical validation remain pending.</p><ul class="resources"><li><a class="text-link" href="assets/orthodontic-concept.step" download>Orthodontic concept assembly (STEP) <span aria-hidden="true">↗</span></a></li></ul></div></section></article></div>
+      <div class="shell case-next"><a href="#projects">← All projects</a>
+    <a href="#gym-and-i"><small>Next project</small>Gym&amp;I <span aria-hidden="true">↗</span></a></div></div>
+<div id="gym-and-i" data-page><header class="shell case-head"><a class="back" href="#projects">← Projects</a>
+      <p class="kicker">CodeRED Orion Hackathon · October 2026</p><h1>Gym&amp;I</h1>
+      <p class="lede">A webcam-based exercise assistant with live pose tracking, rep counts, and form cues.</p><dl class="facts"><div><dt>Hackathon development window</dt><dd>24 hours</dd></div><div><dt>Prototype team</dt><dd>4 people</dd></div><div><dt>Hackathon hardware platform</dt><dd>Raspberry Pi 4B</dd></div></dl>
+      </header>
+      <div class="shell case-layout"><nav class="case-nav" aria-label="On this page"><p class="kicker">On this page</p><a href="#gym-and-i--demo">Watch the demo</a><a href="#gym-and-i--role">My role</a><a href="#gym-and-i--prototype">Prototype integration</a><a href="#gym-and-i--trailer">Hackathon trailer</a></nav>
+      <article><section class="case-section" id="gym-and-i--demo"><h2>Watch the demo</h2><div class="section-body"><figure class="video"><video controls playsinline preload="metadata" poster="assets/gym-demo.webp" aria-label="December screen capture of the Windows demo. Curls appear around 0:25, squats around 1:07, and shoulder presses around 1:24."><source src="assets/gym-and-i-demo.mp4" type="video/mp4"><a href="assets/gym-and-i-demo.mp4">Download the video</a></video><figcaption>December screen capture of the Windows demo. Curls appear around 0:25, squats around 1:07, and shoulder presses around 1:24.</figcaption></figure><p>The overlay shows pose landmarks and joint angles. The side panel identifies the exercise, counts repetitions, and flags form issues such as partial range or incomplete lockout.</p></div></section><section class="case-section" id="gym-and-i--role"><h2>My role</h2><div class="section-body"><p>I led hardware development and systems integration on a four-person team. I assembled the Raspberry Pi 4B and Logitech webcam with buttons, LEDs, accelerometers, and audio peripherals, and laid out the enclosure and wiring.</p><p>I deployed Python, OpenCV, and MediaPipe on the Pi, troubleshooting runtime and camera compatibility. I also connected workout data to the team’s mobile app over Wi-Fi for live feedback and tracking.</p></div></section><section class="case-section" id="gym-and-i--prototype"><h2>Prototype integration</h2><div class="section-body"><p>We brought up the hardware, pose tracking, and app connection during the 24-hour CodeRED Orion hackathon. The later Windows screen recording documents the exercise interface and feedback on three movements.</p><figure><img src="assets/gym-electronics.webp" alt="Raspberry Pi with a Grove expansion board, an LCD, and individual modules on a workbench." loading="lazy" decoding="async"><figcaption>Gym&amp;I prototype electronics laid out on the workbench.</figcaption></figure></div></section><section class="case-section" id="gym-and-i--trailer"><h2>Hackathon trailer</h2><div class="section-body"><figure class="video"><video controls playsinline preload="metadata" aria-label="Gym&amp;I project trailer from the CodeRED Orion Hackathon."><source src="assets/gym-and-i-trailer.mp4" type="video/mp4"><a href="assets/gym-and-i-trailer.mp4">Download the video</a></video><figcaption>Gym&amp;I project trailer from the CodeRED Orion Hackathon.</figcaption></figure></div></section></article></div>
+      <div class="shell case-next"><a href="#projects">← All projects</a>
+    <a href="#sorting-machine"><small>Next project</small>Ping-Pong &amp; Dowel Sorter <span aria-hidden="true">↗</span></a></div></div>
+<div id="sorting-machine" data-page><header class="shell case-head"><a class="back" href="#projects">← Projects</a>
+      <p class="kicker">University of Houston · MECE 2361 · Fall 2026</p><h1>Ping-Pong &amp; Dowel Sorter</h1>
+      <p class="lede">A tested 31 oz machine that separates mixed objects and delivers them at two heights.</p><dl class="facts"><div><dt>Measured device weight</dt><dd>31 oz</dd></div><div><dt>Runs met minimum requirements</dt><dd>2 of 2</dd></div><div><dt>Recorded combined score</dt><dd>1,133</dd></div></dl>
+      <figure><img src="assets/sorter-isometric-detail.webp" alt="Labeled isometric drawing of the sorter, elevator, delivery ramps and provided test ramp" loading="eager" decoding="async"><figcaption>Annotated isometric view of the team’s sorter and the course-provided ramp. Nominal dimensions are labeled.</figcaption></figure></header>
+      <div class="shell case-layout"><nav class="case-nav" aria-label="On this page"><p class="kicker">On this page</p><a href="#sorting-machine--mechanism">Mechanism</a><a href="#sorting-machine--test-results">Official test runs</a><a href="#sorting-machine--iteration">Next iteration</a></nav>
+      <article><section class="case-section" id="sorting-machine--mechanism"><h2>How the machine works</h2><div class="section-body"><p>Our team built a machine to move and sort ping-pong balls and wooden dowels during a 90-second test. A gravity funnel and adjustable ramp delivered the mixed objects to a selected box in Task 1. In Task 2, a motor-driven elevator bucket carried the objects up to a slotted sorter that delivered balls at Level 3 and dowels at Level 2.</p><div class="gallery"><figure><img src="assets/sorter-side.webp" alt="Labeled side view showing the elevator and operating heights" loading="lazy" decoding="async"><figcaption>Side elevation with operating heights.</figcaption></figure><figure><img src="assets/sorter-top-detail.webp" alt="Top view showing the funnel, sorter, elevator bucket, and discharge ramps" loading="lazy" decoding="async"><figcaption>Plan view with nominal dimensions.</figcaption></figure></div></div></section><section class="case-section" id="sorting-machine--test-results"><h2>Official test runs</h2><div class="section-body"><p>The machine weighed 31 oz against a 40 oz limit. Both runs met the minimum delivery and sorting requirements. Run 2 received one contact warning.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Official test results"><table><thead><tr><th scope="col">Measure</th><th scope="col">Run 1</th><th scope="col">Run 2</th></tr></thead><tbody>
+             <tr><th scope="row">Task 1 deliveries (balls / dowels)</th><td>10 / 10</td><td>10 / 10</td></tr>
+             <tr><th scope="row">Task 2 deliveries (balls / dowels)</th><td>8 / 3</td><td>3 / 3</td></tr>
+             <tr><th scope="row">Official score sheet</th><td>773</td><td>360</td></tr>
+             <tr><th scope="row">Report formula with stated inputs</th><td>742.5</td><td>330</td></tr></tbody></table></div><p>The score sheet totals 1,133. The formula in the team report gives 1,072.5 using the listed inputs.</p></div></section><section class="case-section" id="sorting-machine--iteration"><h2>What we would change</h2><div class="section-body"><p>Uneven string payout tilted the bucket and made the elevator unreliable. The team proposed matched string lengths and symmetric attachment points, more consistent motor torque and power, and earlier testing against the official ramp dimensions.</p></div></section></article></div>
+      <div class="shell case-next"><a href="#projects">← All projects</a>
+    <a href="#agricultural-drones"><small>Next project</small>Drones for Crop Monitoring <span aria-hidden="true">↗</span></a></div></div>
+<div id="agricultural-drones" data-page><header class="shell case-head"><a class="back" href="#projects">← Projects</a>
+      <p class="kicker">University of Houston · ENGI 2304 · Fall 2026</p><h1>Drones for Crop Monitoring</h1>
+      <p class="lede">A model-based comparison of fixed-wing and multirotor aircraft for weekly monitoring of a Texas field.</p><dl class="facts"><div><dt>Reference field</dt><dd>120 ha</dd></div><div><dt>Baseline modeled sorties</dt><dd>1 vs. 3</dd></div><div><dt>Multispectral map target</dt><dd>≤10 cm/pixel</dd></div></dl>
+      <figure><img src="assets/drone-field.webp" alt="Illustration of a scout walking rows in a large crop field" loading="eager" decoding="async"><figcaption>Illustration from the accompanying magazine article. AI-generated.</figcaption></figure></header>
+      <div class="shell case-layout"><nav class="case-nav" aria-label="On this page"><p class="kicker">On this page</p><a href="#agricultural-drones--decision">The decision</a><a href="#agricultural-drones--mapping-model">Mapping model</a><a href="#agricultural-drones--recommendation">Recommendation</a></nav>
+      <article><section class="case-section" id="agricultural-drones--decision"><h2>The decision</h2><div class="section-body"><p>For a weekly survey of a 120-hectare Texas field, I compared the EagleNXT eBee X with Duet M and the DJI Mavic 3 Multispectral. The comparison covered mapping capacity, image suitability for ground scouting, and how the crew could launch and recover each aircraft.</p><div class="gallery"><figure><img src="assets/drone-ebee.webp" alt="Fixed-wing eBee X with a single rear propeller" loading="lazy" decoding="async"><figcaption>eBee X photo by Sharma et al., Atmosphere, fig. A2 (CC BY 4.0).</figcaption></figure><figure><img src="assets/drone-mavic.webp" alt="DJI Mavic 3M aircraft and controller in a field study" loading="lazy" decoding="async"><figcaption>Mavic 3M figures by Aldakn et al., AgriEngineering, fig. 2 (CC BY 4.0).</figcaption></figure></div></div></section><section class="case-section" id="agricultural-drones--mapping-model"><h2>Mapping model</h2><div class="section-body"><p>At 30 m line spacing, the contiguous field required 34 passes. The model estimated 53.6 minutes and one sortie for the eBee X, versus 72.4 minutes and three sorties for the Mavic 3M. At 25 m spacing, the estimates were two and three sorties. Splitting the field into three separately flown blocks gave both aircraft three sorties.</p><figure><img src="assets/drone-chart.webp" alt="Bar chart comparing modeled mapping time at 30 m and 25 m line spacing" loading="lazy" decoding="async"><figcaption>Modeled passes and turns. Launch, recovery, and battery changes fall outside these times.</figcaption></figure></div></section><section class="case-section" id="agricultural-drones--recommendation"><h2>Recommendation</h2><div class="section-body"><p>For open, contiguous acreage with a clear recovery path, the report recommends evaluating the eBee X with the Duet M in a field demonstration. The Mavic 3M is better suited to small launch and recovery areas and separately flown blocks. Both need imagery checks against the same targets, including 10 cm/pixel or finer and horizontal RMSE within 1 m at independent checkpoints.</p><p>I also adapted the comparison into a magazine article, “Choosing a drone for the weekly crop walk,” using the grower’s scouting decision to explain the tradeoffs.</p><ul class="resources"><li><a class="text-link" href="https://doi.org/10.3390/atmos15111339">eBee X source image and article <span aria-hidden="true">↗</span></a></li><li><a class="text-link" href="https://doi.org/10.3390/agriengineering8020053">Mavic 3M source images and article <span aria-hidden="true">↗</span></a></li></ul></div></section></article></div>
+      <div class="shell case-next"><a href="#projects">← All projects</a>
+    <a href="#sydney-bridge"><small>Next project</small>Sydney Harbour Bridge Model <span aria-hidden="true">↗</span></a></div></div>
+<div id="sydney-bridge" data-page><header class="shell case-head"><a class="back" href="#projects">← Projects</a>
+      <p class="kicker">University of Houston · Introductory engineering design</p><h1>Sydney Harbour Bridge Model</h1>
+      <p class="lede">A model combining laser-cut structure, a CNC-milled car, and a 3D-printed load hook.</p><dl class="facts"><div><dt>Fabrication methods</dt><dd>3</dd></div><div><dt>Native SolidWorks part files</dt><dd>10</dd></div><div><dt>Project team</dt><dd>Group 23</dd></div></dl>
+      <figure><img src="assets/bridge-manufacturing.webp" alt="Annotated SolidWorks bridge model showing the CNC-milled car, printed hook and laser-cut structure" loading="eager" decoding="async"><figcaption>Manufacturing callouts on the team’s SolidWorks assembly.</figcaption></figure></header>
+      <div class="shell case-layout"><nav class="case-nav" aria-label="On this page"><p class="kicker">On this page</p><a href="#sydney-bridge--fabrication">Fabrication</a><a href="#sydney-bridge--design">Fit and load path</a><a href="#sydney-bridge--cad">Iteration and CAD</a></nav>
+      <article><section class="case-section" id="sydney-bridge--fabrication"><h2>Three manufacturing methods</h2><div class="section-body"><p>Our team used the Sydney Harbour Bridge as the reference for a small load-bearing model. We laser-cut the roadway, arches, towers, and structural elements, CNC-milled the car, and 3D-printed the load hook.</p><p>We designed the parts and final assembly in SolidWorks, then prepared fabrication with Fusion 360, RDWorks, and Cura.</p></div></section><section class="case-section" id="sydney-bridge--design"><h2>Fit and load path</h2><div class="section-body"><p>The team oriented the hook’s print layers to resist the main load direction and set the support beams on edge to increase bending stiffness. The hook interfaces used clearance fits, many structural slots used interference fits, and the lower beam connection used a transition fit.</p><div class="gallery"><figure><img src="assets/bridge-fits.webp" alt="Bridge drawing with interference, transition, and clearance fits called out" loading="lazy" decoding="async"><figcaption>Fit choices around the hook and supporting beams.</figcaption></figure><figure><img src="assets/bridge-drawing.webp" alt="Engineering drawing with isometric, end and side views of the assembled bridge" loading="lazy" decoding="async"><figcaption>Multi-view drawing of the complete assembly.</figcaption></figure></div></div></section><section class="case-section" id="sydney-bridge--cad"><h2>Iteration and CAD</h2><div class="section-body"><p>Some parts failed to separate cleanly even with consistent laser settings. The team revised the fits and load placement through successive builds so the assembly could be lifted and loaded as intended.</p><ul class="resources"><li><a class="text-link" href="assets/sydney-bridge-cad.zip" download>SolidWorks assembly, parts, and CNC car STEP (ZIP) <span aria-hidden="true">↗</span></a></li></ul></div></section></article></div>
+      <div class="shell case-next"><a href="#projects">← All projects</a>
+    <a href="#photolithography"><small>Next project</small>AI-Assisted Photolithography <span aria-hidden="true">↗</span></a></div></div>
+</main>
+  <footer class="site-footer"><div class="shell footer-inner">
+    <div><a href="#home" class="footer-brand">Taher Moustafa</a><p>Mechanical engineering · University of Houston</p></div>
+    <div class="footer-links"><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      <a href="https://www.linkedin.com/in/tahermousta/">LinkedIn <span class="linkedin-id">/tahermousta</span> <span aria-hidden="true">↗</span></a></div>
+  </div></footer>
+<script>
+(() => {
+  const pages = [...document.querySelectorAll('[data-page]')];
+  const nav = [...document.querySelectorAll('.site-header nav a')];
+  let current;
+  function navigate() {
+    const hash = location.hash.slice(1);
+    if (hash === 'content' && current) return;
+    const route = hash.split('--')[0] || 'home';
+    const page = pages.find(item => item.id === route) || pages[0];
+    const changed = page !== current;
+    if (changed && current) current.querySelectorAll('video').forEach(video => video.pause());
+    for (const item of pages) item.hidden = item !== page;
+    const active = pages.indexOf(page) > 4 ? 'projects' : page.id;
+    for (const item of nav) {
+      if (item.hash === '#' + active) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    }
+    const heading = page.querySelector('h1');
+    document.title = page.id === 'home' ? 'Engineering Portfolio | Taher Moustafa' : heading.textContent.trim() + ' | Taher Moustafa';
+    current = page;
+    requestAnimationFrame(() => {
+      const target = hash.includes('--') ? document.getElementById(hash) : null;
+      if (target) target.scrollIntoView();
+      else if (changed && hash) window.scrollTo({top: 0, behavior: 'instant'});
+    });
+  }
+  window.addEventListener('hashchange', navigate);
+  navigate();
+})();
+</script>
+</body>
+</html>

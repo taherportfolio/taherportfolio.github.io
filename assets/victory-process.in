@@ -1,0 +1,11 @@
+go VictoryProcess
+
+Init layout="AI_Mask.gds" material=silicon depth=2.0 gasheight=1.0
+Deposit material=oxide thickness=0.1 conformal
+Deposit material=photoresist thickness=0.3 conformal
+
+etch dry material=photoresist mask="L#1" thickness=0.3
+etch dry material=oxide thickness=0.12 angle=87
+strip photoresist
+
+Save name=AI_Wafer.Structure
